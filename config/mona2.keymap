@@ -109,7 +109,7 @@
         };
 
         redo {
-            bindings = <&kp LC(Y)>;
+            bindings = <&holdtap (LC(LS(Z))) LC(Y)>;
             key-positions = <31 30>;
             layers = <0 1>;
         };
@@ -121,13 +121,13 @@
         };
 
         close {
-            bindings = <&holdtap LA(F4) LC(W)>;
+            bindings = <&holdtap (LG(W)) LC(W)>;
             key-positions = <8 9>;
             layers = <0 1>;
         };
 
         maximize {
-            bindings = <&kp LG(UP_ARROW)>;
+            bindings = <&kp LG(F)>;
             key-positions = <7 8>;
             layers = <0 1>;
         };
