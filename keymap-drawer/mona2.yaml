@@ -339,7 +339,7 @@ combos:
   k: $$mdi:undo$$
   l: [DEFAULT, MOUSE]
 - p: [31, 30]
-  k: $$mdi:redo$$
+  k: {t: '$$mdi:redo$$', h: (LC(LS(Z)))}
   l: [DEFAULT, MOUSE]
 - p: [18, 17]
   k: $$mdi:view-dashboard-outline$$
@@ -348,7 +348,7 @@ combos:
   k: $$mdi:window-close$$
   l: [DEFAULT, MOUSE]
 - p: [7, 8]
-  k: $$mdi:window-maximize$$
+  k: {t: F, h: '$$mdi:apple-keyboard-command$$'}
   l: [DEFAULT, MOUSE]
 - p: [6, 7]
   k: $$mdi:window-minimize$$
