@@ -173,16 +173,16 @@ layers:
   - {t: '$$tabler:fold-down$$', type: trans}
   - {t: '$$tabler:fold-down$$', type: trans}
   NUMBER:
-  - {t: '*', h: jp_aster}
+  - '*'
   - '7'
   - '8'
   - '9'
-  - {t: +, h: jp_plus}
-  - {t: '~', h: jp_tilde}
-  - {t: '`', h: '&jp_backquote'}
-  - {t: '''', h: '&jp_quote'}
-  - {t: '"', h: '&jp_doublequote'}
-  - {t: ^, h: '&jp_caret'}
+  - +
+  - '~'
+  - '`'
+  - ''''
+  - '"'
+  - ^
   - {t: /, h: '%', s: '?'}
   - '4'
   - '5'
@@ -198,13 +198,13 @@ layers:
   - '1'
   - '2'
   - '3'
-  - {t: ':', h: jp_colon}
+  - ':'
   - $$mdi:numeric-1-box-outline$$
-  - {t: '|', h: '&jp_pipe'}
+  - '|'
   - '!'
-  - {t: '@', h: '&jp_at'}
+  - '@'
   - '#'
-  - {t: '&', h: '&jp_amp'}
+  - '&'
   - $
   - '%'
   - {t: ',', s: <}
@@ -214,9 +214,9 @@ layers:
   - {t: ., h: '$$mdi:apple-keyboard-control$$', s: '>'}
   - {t: '$$tabler:fold-down$$', type: trans}
   - {type: held}
-  - {t: _, h: jp_under}
+  - _
   FUNCTION:
-  - {t: '{', h: '}'}
+  - '{'
   - F7
   - F8
   - F9
@@ -225,8 +225,8 @@ layers:
   - $$mdi:backspace-reverse-outline$$
   - $$material:screenshot_region$$
   - PAUSE BREAK
-  - {t: '}', h: '|'}
-  - {t: (, h: '*'}
+  - '}'
+  - (
   - F4
   - F5
   - F6
@@ -236,8 +236,8 @@ layers:
   - PgDn
   - PgUp
   - END
-  - {t: ), h: (}
-  - {t: '[', h: ']', s: '{'}
+  - )
+  - {t: '[', s: '{'}
   - F1
   - F2
   - F3
@@ -248,7 +248,7 @@ layers:
   - $$mdi:play-pause$$
   - $$mdi:stop$$
   - $$mdi:skip-next$$
-  - {t: ']', h: \, s: '}'}
+  - {t: ']', s: '}'}
   - Alt+$$mdi:arrow-left-bold$$
   - Alt+$$mdi:arrow-right-bold$$
   - Ctl+R
@@ -261,7 +261,7 @@ layers:
   SYSTEM:
   - '&ind_bat'
   - {t: '$$tabler:fold-down$$', type: trans}
-  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: JIS_FLAG, h: toggle}
   - '&ind_con'
   - OUT USB
   - OUT USB
@@ -301,61 +301,190 @@ layers:
   - {t: '$$tabler:fold-down$$', type: trans}
   - {t: '$$tabler:fold-down$$', type: trans}
   - $$mdi:progress-download$$
+  JIS_FLAG:
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  JIS_NUM:
+  - jp*
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - jp+
+  - jp~
+  - jp`
+  - jp'
+  - jp"
+  - jp^
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - 'jp:'
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - jp|
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - jp@
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - jp&
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {type: held}
+  - jp_
+  JIS_FUNC:
+  - jp{
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - jp}
+  - jp(
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - jp)
+  - jp[
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - jp]
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {type: held}
+  - {t: '$$tabler:fold-down$$', type: trans}
+  - {t: '$$tabler:fold-down$$', type: trans}
 combos:
 - p: [19, 18]
   k: {t: あいう, h: Alt+`}
-  l: [DEFAULT, MOUSE]
+  l: [DEFAULT, MOUSE, JIS_FLAG]
 - p: [20, 19]
   k: {h: '>', s: '$$mdi:microsoft-windows$$'}
-  l: [DEFAULT, MOUSE]
+  l: [DEFAULT, MOUSE, JIS_FLAG]
 - p: [10, 11]
   k: {h: <, s: '$$mdi:microsoft-windows$$'}
-  l: [DEFAULT, MOUSE]
+  l: [DEFAULT, MOUSE, JIS_FLAG]
 - p: [21, 32]
   k: {t: '[]', h: '&zen_brackets'}
-  l: [DEFAULT, MOUSE]
+  l: [DEFAULT, MOUSE, JIS_FLAG]
   draw_separate: true
 - p: [10, 20]
   k: {t: (), h: '&zen_parenthesis'}
-  l: [DEFAULT, MOUSE]
+  l: [DEFAULT, MOUSE, JIS_FLAG]
   draw_separate: true
 - p: [22, 21]
   k: $$material:search$$
-  l: [DEFAULT, MOUSE]
+  l: [DEFAULT, MOUSE, JIS_FLAG]
 - p: [18, 17]
   k: {t: Ctl+V, h: V}
-  l: [DEFAULT, MOUSE]
+  l: [DEFAULT, MOUSE, JIS_FLAG]
 - p: [12, 13]
   k: {t: 'Gui+$$mdi:keyboard-space$$', h: (LEFT GUI)}
-  l: [DEFAULT, MOUSE]
+  l: [DEFAULT, MOUSE, JIS_FLAG]
 - p: [11, 12]
   k: ABC
-  l: [DEFAULT, MOUSE]
+  l: [DEFAULT, MOUSE, JIS_FLAG]
 - p: [0, 9]
   k: {t: '{}', h: '&zen_braces'}
-  l: [DEFAULT, MOUSE]
+  l: [DEFAULT, MOUSE, JIS_FLAG]
   draw_separate: true
 - p: [23, 22]
   k: $$mdi:undo$$
-  l: [DEFAULT, MOUSE]
+  l: [DEFAULT, MOUSE, JIS_FLAG]
 - p: [31, 30]
   k: {t: '$$mdi:redo$$', h: (LC(LS(Z)))}
-  l: [DEFAULT, MOUSE]
+  l: [DEFAULT, MOUSE, JIS_FLAG]
 - p: [18, 17]
   k: $$mdi:view-dashboard-outline$$
-  l: [NUMBER]
+  l: [NUMBER, JIS_NUM]
 - p: [8, 9]
   k: $$mdi:window-close$$
-  l: [DEFAULT, MOUSE]
+  l: [DEFAULT, MOUSE, JIS_FLAG]
 - p: [7, 8]
   k: {t: F, h: '$$mdi:apple-keyboard-command$$'}
-  l: [DEFAULT, MOUSE]
+  l: [DEFAULT, MOUSE, JIS_FLAG]
 - p: [6, 7]
   k: $$mdi:window-minimize$$
-  l: [DEFAULT, MOUSE]
+  l: [DEFAULT, MOUSE, JIS_FLAG]
 - p: [0, 1]
   k: Alt+$$mdi:arrow-left-bold$$
-  l: [DEFAULT, MOUSE]
+  l: [DEFAULT, MOUSE, JIS_FLAG]
 - p: [1, 2]
   k: Alt+$$mdi:arrow-right-bold$$
-  l: [DEFAULT, MOUSE]
+  l: [DEFAULT, MOUSE, JIS_FLAG]
