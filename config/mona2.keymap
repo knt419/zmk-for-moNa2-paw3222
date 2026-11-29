@@ -31,111 +31,147 @@
 #define JP_EISU         LANGUAGE_2        // 英数
 #define JP_HANZEN       GRAVE             // 半角/全角
 
+// ---------------------------------------------------------------------------
+// JIS(JIS配列リモート)用の conditional overlay
+//   ローカル(US配列) -> リモート(JP配列) の RDP ではリモート側が JIS として
+//   解釈するため記号がずれる。この補正だけを条件付きレイヤーに隔離する。
+//   L_JIS_FLAG は中身が全部 &trans のフラグ専用レイヤー（SYSTEM レイヤーの
+//   pos2 で &tog する）。NUMBER/FUNCTION を開いている間だけオーバーレイが乗る。
+//   L_NUMBER/L_FUNCTION は keymap のレイヤー番号と一致させること。
+// ---------------------------------------------------------------------------
+#define L_NUMBER    4
+#define L_FUNCTION  5
+#define L_JIS_FLAG  7
+#define L_JIS_NUM   8
+#define L_JIS_FUNC  9
+
+// コンボの有効判定は「最上位レイヤー番号」だけを見る（zmk combo.c の
+// zmk_keymap_highest_layer_active()）。フラグ層を立てただけでコンボが
+// 死なないよう、各コンボの layers にフラグ/オーバーレイ層を明示する。
+#define COMBO_BASE    0 1 L_JIS_FLAG
+#define COMBO_NUMBER  L_NUMBER L_JIS_NUM
+
 &mt {
     quick-tap-ms = <175>;
     flavor = "tap-preferred";
 };
 
 / {
+    conditional_layers {
+        compatible = "zmk,conditional-layers";
+
+        // JIS リモートへ入力している間だけ、NUMBER 上の記号を JIS 側のキーに差し替える
+        jis_num {
+            if-layers = <L_JIS_FLAG L_NUMBER>;
+            then-layer = <L_JIS_NUM>;
+        };
+
+        // FUNCTION 四隅の括弧/ブレースも同じく差し替える
+        jis_func {
+            if-layers = <L_JIS_FLAG L_FUNCTION>;
+            then-layer = <L_JIS_FUNC>;
+        };
+    };
+
     combos {
         compatible = "zmk,combos";
 
         IME_ON {
             bindings = <&imeonoff LA(GRAVE) LANGUAGE_1>;
             key-positions = <19 18>;
-            layers = <0 1>;
+            layers = <COMBO_BASE>;
         };
 
         win_mv_right {
             bindings = <&winmvright>;
             key-positions = <20 19>;
             slow-release;
-            layers = <0 1>;
+            layers = <COMBO_BASE>;
         };
 
         win_mv_left {
             bindings = <&winmvleft>;
             key-positions = <10 11>;
             slow-release;
-            layers = <0 1>;
+            layers = <COMBO_BASE>;
         };
 
         brackets {
             bindings = <&brack 0 0>;
             key-positions = <21 32>;
-            layers = <0 1>;
+            layers = <COMBO_BASE>;
         };
 
         parenthesis {
             bindings = <&paren 0 0>;
             key-positions = <10 20>;
-            layers = <0 1>;
+            layers = <COMBO_BASE>;
         };
 
         find_replace {
             bindings = <&holdtap LC(H) LC(F)>;
             key-positions = <22 21>;
-            layers = <0 1>;
+            layers = <COMBO_BASE>;
         };
 
         paste {
             bindings = <&holdtap LG(V) LC(V)>;
             key-positions = <18 17>;
-            layers = <0 1>;
+            layers = <COMBO_BASE>;
         };
 
         dblsft {
             bindings = <&holdtap (LEFT_GUI) LG(SPACE)>;
             key-positions = <12 13>;
-            layers = <0 1>;
+            layers = <COMBO_BASE>;
         };
 
         IME_OFF {
             bindings = <&kp LANGUAGE_2>;
             key-positions = <11 12>;
-            layers = <0 1>;
+            layers = <COMBO_BASE>;
         };
 
         braces {
             bindings = <&brace 0 0>;
             key-positions = <0 9>;
-            layers = <0 1>;
+            layers = <COMBO_BASE>;
         };
 
         undo {
             bindings = <&kp LC(Z)>;
             key-positions = <23 22>;
-            layers = <0 1>;
+            layers = <COMBO_BASE>;
         };
 
         redo {
             bindings = <&holdtap (LC(LS(Z))) LC(Y)>;
             key-positions = <31 30>;
-            layers = <0 1>;
+            layers = <COMBO_BASE>;
         };
 
         taskview {
             bindings = <&kp LG(TAB)>;
             key-positions = <18 17>;
-            layers = <4>;
+            layers = <COMBO_NUMBER>;
         };
 
         close {
             bindings = <&holdtap (LG(W)) LC(W)>;
             key-positions = <8 9>;
-            layers = <0 1>;
+            layers = <COMBO_BASE>;
         };
 
         maximize {
             bindings = <&kp LG(F)>;
             key-positions = <7 8>;
-            layers = <0 1>;
+            layers = <COMBO_BASE>;
         };
 
         minimize {
             bindings = <&kp LG(DOWN)>;
             key-positions = <6 7>;
-            layers = <0 1>;
+            layers = <COMBO_BASE>;
             timeout-ms = <50>;
             require-prior-idle-ms = <500>;
         };
@@ -144,14 +180,14 @@
             bindings = <&kp LA(LEFT)>;
             key-positions = <0 1>;
             slow-release;
-            layers = <0 1>;
+            layers = <COMBO_BASE>;
         };
 
         browse_forward {
             bindings = <&kp LA(RIGHT)>;
             key-positions = <1 2>;
             slow-release;
-            layers = <0 1>;
+            layers = <COMBO_BASE>;
         };
     };
 
@@ -276,6 +312,75 @@
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             bindings = <&kp LANGUAGE_2 &kp JP_PIPE>;
+        };
+
+        jp_asterisk: jp_asterisk {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LANGUAGE_2 &kp JP_ASTERISK>;
+        };
+
+        jp_plus: jp_plus {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LANGUAGE_2 &kp JP_PLUS>;
+        };
+
+        jp_tilde: jp_tilde {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LANGUAGE_2 &kp JP_TILDE>;
+        };
+
+        jp_colon: jp_colon {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LANGUAGE_2 &kp JP_COLON>;
+        };
+
+        jp_underscore: jp_underscore {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LANGUAGE_2 &kp JP_UNDERSCORE>;
+        };
+
+        // FUNCTION 四隅用。元の hold 側と同じく IME プレフィックスは付けない
+        // （記号そのものは JIS ホストで正しく出る。raw_binding_map の衝突を
+        //  避けるため &kp 直書きではなくマクロ名で参照する）
+        jp_lbrace: jp_lbrace {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp JP_LEFT_BRACE>;
+        };
+
+        jp_rbrace: jp_rbrace {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp JP_RIGHT_BRACE>;
+        };
+
+        jp_lparen: jp_lparen {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp JP_LEFT_PARENTHESIS>;
+        };
+
+        jp_rparen: jp_rparen {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp JP_RIGHT_PARENTHESIS>;
+        };
+
+        jp_lbracket: jp_lbracket {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp JP_LEFT_BRACKET>;
+        };
+
+        jp_rbracket: jp_rbracket {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp JP_RIGHT_BRACKET>;
         };
 
         parenthesis: parenthesis {
@@ -417,75 +522,6 @@
             hold-trigger-on-release;
         };
 
-        uj_backquote: uj_backquote {
-            compatible = "zmk,behavior-hold-tap";
-            label = "UJ_BACKQUOTE";
-            bindings = <&jp_backquote>, <&backquote>;
-
-            #binding-cells = <2>;
-            tapping-term-ms = <200>;
-            flavor = "tap-preferred";
-        };
-
-        uj_quote: uj_quote {
-            compatible = "zmk,behavior-hold-tap";
-            label = "UJ_QUOTE";
-            bindings = <&jp_quote>, <&quote>;
-
-            #binding-cells = <2>;
-            tapping-term-ms = <200>;
-            flavor = "tap-preferred";
-        };
-
-        uj_doublequote: uj_doublequote {
-            compatible = "zmk,behavior-hold-tap";
-            label = "UJ_DOUBLEQUOTE";
-            bindings = <&jp_doublequote>, <&doublequote>;
-
-            #binding-cells = <2>;
-            tapping-term-ms = <200>;
-            flavor = "tap-preferred";
-        };
-
-        uj_caret: uj_caret {
-            compatible = "zmk,behavior-hold-tap";
-            label = "UJ_CARET";
-            bindings = <&jp_caret>, <&caret>;
-
-            #binding-cells = <2>;
-            tapping-term-ms = <200>;
-            flavor = "tap-preferred";
-        };
-
-        uj_pipe: uj_pipe {
-            compatible = "zmk,behavior-hold-tap";
-            label = "UJ_PIPE";
-            bindings = <&jp_pipe>, <&pipe>;
-
-            #binding-cells = <2>;
-            tapping-term-ms = <200>;
-            flavor = "tap-preferred";
-        };
-
-        uj_at: uj_at {
-            compatible = "zmk,behavior-hold-tap";
-            label = "UJ_AT";
-            bindings = <&jp_at>, <&at>;
-
-            #binding-cells = <2>;
-            tapping-term-ms = <200>;
-            flavor = "tap-preferred";
-        };
-
-        uj_amp: uj_amp {
-            compatible = "zmk,behavior-hold-tap";
-            label = "UJ_AMP";
-            bindings = <&jp_amp>, <&amp>;
-
-            #binding-cells = <2>;
-            tapping-term-ms = <200>;
-            flavor = "tap-preferred";
-        };
     };
 
     keymap {
@@ -531,10 +567,10 @@
 
         NUMBER {
             bindings = <
-&holdtap JP_ASTERISK ASTERISK  &kp NUMBER_7  &kp NUMBER_8  &kp NUMBER_9  &holdtap JP_PLUS PLUS                                        &holdtap JP_TILDE TILDE  &uj_backquote 0 0  &uj_quote 0 0  &uj_doublequote 0 0  &uj_caret 0 0
+&kp ASTERISK                   &kp NUMBER_7  &kp NUMBER_8  &kp NUMBER_9  &kp PLUS                                        &kp TILDE  &backquote  &quote  &doublequote  &caret
 &holdtap PERCENT SLASH         &kp NUMBER_4  &kp NUMBER_5  &kp NUMBER_6  &kp MINUS                                      &trans        &kp LEFT                 &kp DOWN           &kp UP_ARROW   &kp RIGHT            &kp BACKSLASH
-&kp N0                         &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &holdtap JP_COLON COLON  &kp KP_NUMLOCK        &uj_pipe 0 0  &kp EXCLAMATION          &uj_at 0 0         &hash          &uj_amp 0 0          &dollar
-&kp PERCENT                    &kp COMMA     &kp PERIOD    &mkp RCLK     &mt LEFT_SHIFT EQUAL     &mt LCTRL PERIOD      &trans        &trans                                                                          &holdtap JP_UNDERSCORE UNDER
+&kp N0                         &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp COLON                 &kp KP_NUMLOCK        &pipe  &kp EXCLAMATION          &at  &hash          &amp          &dollar
+&kp PERCENT                    &kp COMMA     &kp PERIOD    &mkp RCLK     &mt LEFT_SHIFT EQUAL     &mt LCTRL PERIOD      &trans        &trans                                                                          &kp UNDER
             >;
 
             sensor-bindings = <&inc_dec_kp LC(MINUS) LC(PLUS)>;
@@ -542,9 +578,9 @@
 
         FUNCTION {
             bindings = <
-&holdtap JP_LEFT_BRACE LEFT_BRACE              &kp F7         &kp F8     &kp F9     &kp F12                                                             &kp INSERT  &kp DELETE        &kp PRINTSCREEN  &kp PAUSE_BREAK  &holdtap JP_RIGHT_BRACE RIGHT_BRACE
-&holdtap JP_LEFT_PARENTHESIS LEFT_PARENTHESIS  &kp F4         &kp F5     &kp F6     &kp F11                                         &trans              &kp HOME    &kp PAGE_DOWN     &kp PAGE_UP      &kp END          &holdtap JP_RIGHT_PARENTHESIS RIGHT_PARENTHESIS
-&holdtap JP_LEFT_BRACKET LEFT_BRACKET          &kp F1         &kp F2     &kp F3     &kp F10             &kp LC(LA(SCROLLLOCK))      &kp LC(LS(ESCAPE))  &kp C_PREV  &kp C_PLAY_PAUSE  &kp C_STOP       &kp C_NEXT       &holdtap JP_RIGHT_BRACKET RIGHT_BRACKET
+&kp LEFT_BRACE                                 &kp F7         &kp F8     &kp F9     &kp F12                                                             &kp INSERT  &kp DELETE        &kp PRINTSCREEN  &kp PAUSE_BREAK  &kp RIGHT_BRACE
+&kp LEFT_PARENTHESIS                           &kp F4         &kp F5     &kp F6     &kp F11                                         &trans              &kp HOME    &kp PAGE_DOWN     &kp PAGE_UP      &kp END          &kp RIGHT_PARENTHESIS
+&kp LEFT_BRACKET                               &kp F1         &kp F2     &kp F3     &kp F10             &kp LC(LA(SCROLLLOCK))      &kp LC(LS(ESCAPE))  &kp C_PREV  &kp C_PLAY_PAUSE  &kp C_STOP       &kp C_NEXT       &kp RIGHT_BRACKET
 &kp LA(LEFT_ARROW)                             &kp LA(RIGHT)  &kp LC(R)  &mkp MCLK  &mt (LSHIFT) LC(Z)  &mt (LCTRL) LC(Y)           &trans              &trans                                                          &kp K_CONTEXT_MENU
             >;
 
@@ -553,10 +589,49 @@
 
         SYSTEM {
             bindings = <
-&ind_bat     &trans        &trans        &ind_con      &out OUT_USB                          &out OUT_USB  &ind_con      &trans        &trans        &ind_bat
+&ind_bat     &trans        &tog L_JIS_FLAG &ind_con      &out OUT_USB                          &out OUT_USB  &ind_con      &trans        &trans        &ind_bat
 &trans       &bt BT_SEL 3  &bt BT_SEL 4  &trans        &trans                        &trans  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4
 &trans       &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &out OUT_BLE  &bt BT_CLR      &trans  &out OUT_BLE  &trans        &trans        &trans        &trans
 &bootloader  &trans        &trans        &trans        &trans        &trans          &trans  &trans                                                  &bootloader
+            >;
+        };
+
+        // ------------------------------------------------------------------
+        // L_JIS_FLAG (7): 中身は全部 &trans。conditional_layers の条件を作る
+        // ためだけのフラグ層。SYSTEM レイヤーの pos2 で &tog する。
+        // ------------------------------------------------------------------
+        JIS_FLAG {
+            bindings = <
+&trans  &trans  &trans  &trans  &trans                                     &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans                             &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans           &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans           &trans  &trans                          &trans
+            >;
+        };
+
+        // ------------------------------------------------------------------
+        // L_JIS_NUM (8): L_JIS_FLAG + NUMBER のときだけ有効。
+        // 差分の12キー以外は &trans で NUMBER に落ちる。
+        // ------------------------------------------------------------------
+        JIS_NUM {
+            bindings = <
+&jp_asterisk  &trans  &trans  &trans  &jp_plus                                     &jp_tilde  &jp_backquote  &jp_quote  &jp_doublequote  &jp_caret
+&trans  &trans  &trans  &trans  &trans                                     &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &jp_colon  &trans           &jp_pipe  &trans  &jp_at  &trans  &jp_amp  &trans
+&trans  &trans  &trans  &trans  &trans  &trans           &trans  &trans                          &jp_underscore
+            >;
+        };
+
+        // ------------------------------------------------------------------
+        // L_JIS_FUNC (9): L_JIS_FLAG + FUNCTION のときだけ有効。
+        // FUNCTION 四隅の括弧/ブレース/ブラケットを JIS 側のキーに差し替える。
+        // ------------------------------------------------------------------
+        JIS_FUNC {
+            bindings = <
+&jp_lbrace  &trans  &trans  &trans  &trans                                     &trans  &trans  &trans  &trans  &jp_rbrace
+&jp_lparen  &trans  &trans  &trans  &trans                             &trans  &trans  &trans  &trans  &trans  &jp_rparen
+&jp_lbracket  &trans  &trans  &trans  &trans  &trans           &trans  &trans  &trans  &trans  &trans  &jp_rbracket
+&trans  &trans  &trans  &trans  &trans  &trans           &trans  &trans                          &trans
             >;
         };
     };

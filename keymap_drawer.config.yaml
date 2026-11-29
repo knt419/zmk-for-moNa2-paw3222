@@ -204,18 +204,42 @@ parse_config:
       tap: "()"
     "&brackets":
       tap: "[]"
-    "&holdtap JP_ASTERISK ASTERISK":
-      tap: "*"
-      hold: "jp_aster"
-    "&holdtap JP_PLUS PLUS":
-      tap: "+"
-      hold: "jp_plus"
-    "&holdtap JP_COLON COLON":
-      tap: ":"
-      hold: "jp_colon"
-    "&holdtap JP_TILDE TILDE":
-      tap: "~"
-      hold: "jp_tilde"
+    "&jp_asterisk":
+      tap: "jp*"
+    "&jp_plus":
+      tap: "jp+"
+    "&jp_tilde":
+      tap: "jp~"
+    "&jp_colon":
+      tap: "jp:"
+    "&jp_underscore":
+      tap: "jp_"
+    "&jp_backquote":
+      tap: "jp`"
+    "&jp_quote":
+      tap: "jp'"
+    "&jp_doublequote":
+      tap: 'jp"'
+    "&jp_caret":
+      tap: "jp^"
+    "&jp_pipe":
+      tap: "jp|"
+    "&jp_at":
+      tap: "jp@"
+    "&jp_amp":
+      tap: "jp&"
+    "&jp_lbrace":
+      tap: "jp{"
+    "&jp_rbrace":
+      tap: "jp}"
+    "&jp_lparen":
+      tap: "jp("
+    "&jp_rparen":
+      tap: "jp)"
+    "&jp_lbracket":
+      tap: "jp["
+    "&jp_rbracket":
+      tap: "jp]"
 
 
 
