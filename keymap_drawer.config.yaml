@@ -240,6 +240,12 @@ parse_config:
       tap: "jp["
     "&jp_rbracket":
       tap: "jp]"
+    "&jp_parenthesis":
+      tap: "jp()"
+    "&jp_brackets":
+      tap: "jp[]"
+    "&jp_braces":
+      tap: "jp{}"
 
 
 
@@ -582,3 +588,6 @@ parse_config:
     parenthesis: {draw_separate: true}
     brackets: {draw_separate: true}
     braces: {draw_separate: true}
+    jis_parenthesis: {draw_separate: true}
+    jis_brackets: {draw_separate: true}
+    jis_braces: {draw_separate: true}

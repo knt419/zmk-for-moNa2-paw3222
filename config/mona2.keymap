@@ -50,6 +50,8 @@
 // 死なないよう、各コンボの layers にフラグ/オーバーレイ層を明示する。
 #define COMBO_BASE    0 1 L_JIS_FLAG
 #define COMBO_NUMBER  L_NUMBER L_JIS_NUM
+// 括弧系コンボは JIS モードで jis_* 版に交代するので、フラグ層を含めない
+#define COMBO_BRACKET 0 1
 
 &mt {
     quick-tap-ms = <175>;
@@ -99,13 +101,26 @@
         brackets {
             bindings = <&brack 0 0>;
             key-positions = <21 32>;
-            layers = <COMBO_BASE>;
+            layers = <COMBO_BRACKET>;
         };
 
         parenthesis {
             bindings = <&paren 0 0>;
             key-positions = <10 20>;
-            layers = <COMBO_BASE>;
+            layers = <COMBO_BRACKET>;
+        };
+
+        // JIS モード中は同じキーポジションで JIS 側のキーを送る（hold 側の zen は無し）
+        jis_brackets {
+            bindings = <&jp_brackets>;
+            key-positions = <21 32>;
+            layers = <L_JIS_FLAG>;
+        };
+
+        jis_parenthesis {
+            bindings = <&jp_parenthesis>;
+            key-positions = <10 20>;
+            layers = <L_JIS_FLAG>;
         };
 
         find_replace {
@@ -135,7 +150,13 @@
         braces {
             bindings = <&brace 0 0>;
             key-positions = <0 9>;
-            layers = <COMBO_BASE>;
+            layers = <COMBO_BRACKET>;
+        };
+
+        jis_braces {
+            bindings = <&jp_braces>;
+            key-positions = <0 9>;
+            layers = <L_JIS_FLAG>;
         };
 
         undo {
@@ -381,6 +402,26 @@
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             bindings = <&kp JP_RIGHT_BRACKET>;
+        };
+
+        // 括弧コンボの JIS 版。JIS ホストでは括弧類が 1 キーずれているので、
+        // 同じ組を JIS 側のキーで送り直す（英数プレフィックスは通常版と同じ）
+        jp_parenthesis: jp_parenthesis {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LANGUAGE_2 &kp JP_LEFT_PARENTHESIS &kp JP_RIGHT_PARENTHESIS &kp LEFT_ARROW>;
+        };
+
+        jp_brackets: jp_brackets {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LANGUAGE_2 &kp JP_LEFT_BRACKET &kp JP_RIGHT_BRACKET &kp LEFT>;
+        };
+
+        jp_braces: jp_braces {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LANGUAGE_2 &kp JP_LEFT_BRACE &kp JP_RIGHT_BRACE &kp LEFT>;
         };
 
         parenthesis: parenthesis {
