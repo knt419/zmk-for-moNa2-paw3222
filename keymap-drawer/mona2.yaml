@@ -442,11 +442,19 @@ combos:
   l: [DEFAULT, MOUSE, JIS_FLAG]
 - p: [21, 32]
   k: {t: '[]', h: '&zen_brackets'}
-  l: [DEFAULT, MOUSE, JIS_FLAG]
+  l: [DEFAULT, MOUSE]
   draw_separate: true
 - p: [10, 20]
   k: {t: (), h: '&zen_parenthesis'}
-  l: [DEFAULT, MOUSE, JIS_FLAG]
+  l: [DEFAULT, MOUSE]
+  draw_separate: true
+- p: [21, 32]
+  k: jp[]
+  l: [JIS_FLAG]
+  draw_separate: true
+- p: [10, 20]
+  k: jp()
+  l: [JIS_FLAG]
   draw_separate: true
 - p: [22, 21]
   k: $$material:search$$
@@ -462,7 +470,11 @@ combos:
   l: [DEFAULT, MOUSE, JIS_FLAG]
 - p: [0, 9]
   k: {t: '{}', h: '&zen_braces'}
-  l: [DEFAULT, MOUSE, JIS_FLAG]
+  l: [DEFAULT, MOUSE]
+  draw_separate: true
+- p: [0, 9]
+  k: jp{}
+  l: [JIS_FLAG]
   draw_separate: true
 - p: [23, 22]
   k: $$mdi:undo$$
